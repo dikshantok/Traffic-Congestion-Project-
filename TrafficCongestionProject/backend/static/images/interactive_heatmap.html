@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Traffic Heat Maps | Traffic Intelligence Platform</title>
+
+    <!-- Google Font (same as dashboard style) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <!-- Plotly -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* Page wrapper */
+        .page {
+            max-width: 1400px;
+            margin: auto;
+            padding: 32px;
+        }
+
+        /* Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .page-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .page-header p {
+            margin: 4px 0 0;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* Back button */
+        .back-btn {
+            background: #2563eb;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        }
+
+        /* Plot container */
+        #heatmap {
+            width: 100%;
+            height: 650px;
+        }
+
+        /* Footer text */
+        .footer-text {
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div>
+            <h1>Traffic Heat Maps</h1>
+            <p>Interactive traffic congestion visualization</p>
+        </div>
+
+        <a href="/" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+    </div>
+
+    <!-- CARD -->
+    <div class="card">
+        <div id="heatmap"></div>
+    </div>
+
+    <div class="footer-text">
+        Traffic Intelligence Platform · Machine Learning Based Analysis
+    </div>
+
+</div>
+
+<!-- ============================= -->
+<!-- 🔥 YOUR HEATMAP PLOTLY CODE -->
+<!-- ============================= -->
+<script>
+    // SAMPLE DATA (replace with your real data if needed)
+    const data = [{
+        z: [
+            [120, 180, 250, 300, 280, 200, 150],
+            [200, 260, 350, 420, 400, 300, 220],
+            [300, 420, 520, 600, 580, 450, 300],
+            [280, 400, 500, 580, 560, 430, 290],
+            [240, 350, 450, 520, 500, 390, 260]
+        ],
+        x: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        y: ['6 AM', '9 AM', '12 PM', '3 PM', '6 PM'],
+        type: 'heatmap',
+        colorscale: 'YlOrRd',
+        hoverongaps: false
+    }];
+
+    const layout = {
+        title: {
+            text: 'Traffic Density Heat Map',
+            font: { size: 18 }
+        },
+        xaxis: {
+            title: 'Day of Week'
+        },
+        yaxis: {
+            title: 'Time of Day'
+        },
+        margin: {
+            l: 70,
+            r: 30,
+            t: 60,
+            b: 60
+        }
+    };
+
+    Plotly.newPlot('heatmap', data, layout, { responsive: true });
+</script>
+
+</body>
+</html>

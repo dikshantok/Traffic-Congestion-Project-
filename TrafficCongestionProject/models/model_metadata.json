@@ -1,0 +1,32 @@
+{
+    "best_model": "Linear Regression",
+    "r2_score": 1.0,
+    "mae": 6.633519729322595e-13,
+    "rmse": 9.621414585872614e-13,
+    "features": [
+        "hour",
+        "day_of_week",
+        "month",
+        "is_weekend",
+        "is_rush_hour",
+        "hour_sin",
+        "hour_cos",
+        "day_sin",
+        "day_cos",
+        "month_sin",
+        "month_cos",
+        "traffic_lag_1h",
+        "traffic_lag_2h",
+        "traffic_lag_3h",
+        "traffic_lag_24h",
+        "traffic_rolling_mean_3h",
+        "traffic_rolling_mean_6h",
+        "traffic_rolling_std_3h",
+        "temp_celsius",
+        "weather_main_encoded",
+        "bad_weather",
+        "clouds_all"
+    ],
+    "training_samples": 211,
+    "test_samples": 53
+}
